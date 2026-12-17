@@ -1,0 +1,33 @@
+name: Build Vendetta Revive
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descomprimir
+        run: unzip -q vendetta-revive.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.0
+
+      - name: Compilar
+        working-directory: vendetta-revive
+        run: gradle build
+
+      - name: Guardar el .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: vendetta-revive-jar
+          path: vendetta-revive/build/libs/*.jar
